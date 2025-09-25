@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Market Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Page -->
+        <div id="login-page" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h1>Farmer Market Hub</h1>
+                    <p class="auth-subtitle">Fresh produce directly from local farmers</p>
+                    
+                    <form id="login-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="login-email" class="form-label">Email</label>
+                            <input type="email" id="login-email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password" class="form-label">Password</label>
+                            <input type="password" id="login-password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                    </form>
+                    
+                    <p class="auth-switch">
+                        Don't have an account? <a href="#" id="show-register">Register here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Page -->
+        <div id="register-page" class="page hidden">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h1>Create Account</h1>
+                    <p class="auth-subtitle">Join our farming community</p>
+                    
+                    <form id="register-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="register-name" class="form-label">Full Name</label>
+                            <input type="text" id="register-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email" class="form-label">Email</label>
+                            <input type="email" id="register-email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password" class="form-label">Password</label>
+                            <input type="password" id="register-password" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-type" class="form-label">Account Type</label>
+                            <select id="register-type" class="form-control" required>
+                                <option value="">Select account type</option>
+                                <option value="consumer">Consumer</option>
+                                <option value="farmer">Farmer</option>
+                            </select>
+                        </div>
+                        <div id="farmer-fields" class="hidden">
+                            <div class="form-group">
+                                <label for="farm-name" class="form-label">Farm Name</label>
+                                <input type="text" id="farm-name" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="farm-location" class="form-label">Location</label>
+                                <input type="text" id="farm-location" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="farm-description" class="form-label">Farm Description</label>
+                                <textarea id="farm-description" class="form-control" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">Register</button>
+                    </form>
+                    
+                    <p class="auth-switch">
+                        Already have an account? <a href="#" id="show-login">Login here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div id="main-app" class="hidden page">
+            <!-- Header -->
+            <header class="header">
+                <div class="container">
+                    <div class="header-content">
+                        <div class="header-left">
+                            <h1 class="logo" id="home-link">🌱 Farmer Market Hub</h1>
+                        </div>
+                        <div class="header-center">
+                            <div class="search-container">
+                                <input type="text" id="search-input" class="search-input" placeholder="Search products or farms...">
+                                <button id="search-btn" class="search-btn">🔍</button>
+                            </div>
+                        </div>
+                        <div class="header-right">
+                            <button id="profile-btn" class="icon-btn" title="Profile">👤</button>
+                            <button id="cart-btn" class="icon-btn cart-btn" title="Cart">
+                                🛒
+                                <span id="cart-count" class="cart-count">0</span>
+                            </button>
+                            <button id="logout-btn" class="btn btn--outline btn--sm">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Home Page -->
+            <div id="home-page" class="content-page">
+                <div class="container">
+                    <!-- Category Filters -->
+                    <div class="category-filters">
+                        <button class="category-btn active" data-category="all">All</button>
+                        <button class="category-btn" data-category="Vegetables">Vegetables</button>
+                        <button class="category-btn" data-category="Fruits">Fruits</button>
+                        <button class="category-btn" data-category="Herbs">Herbs</button>
+                        <button class="category-btn" data-category="Grains & Cereals">Grains & Cereals</button>
+                        <button class="category-btn" data-category="Nuts & Seeds">Nuts & Seeds</button>
+                    </div>
+
+                    <!-- Farmer Actions (only for farmers) -->
+                    <div id="farmer-actions" class="farmer-actions hidden">
+                        <button id="add-product-btn" class="btn btn--primary">Add New Product</button>
+                        <!-- Future: manage products button-->
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div id="products-grid" class="products-grid">
+                        <!-- Products will be dynamically loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Page -->
+            <div id="cart-page" class="content-page hidden">
+                <div class="container">
+                    <h2>Shopping Cart</h2>
+                    <div id="cart-items" class="cart-items"></div>
+                    <div id="cart-empty" class="cart-empty hidden">
+                        <p>Your cart is empty</p>
+                        <button id="continue-shopping" class="btn btn--primary">Continue Shopping</button>
+                    </div>
+                    <div id="cart-summary" class="cart-summary hidden">
+                        <div class="cart-total">
+                            <h3>Total: $<span id="cart-total">0.00</span></h3>
+                        </div>
+                        <div class="cart-actions">
+                            <button id="continue-shopping-2" class="btn btn--outline">Continue Shopping</button>
+                            <button id="proceed-checkout" class="btn btn--primary">Proceed to Checkout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checkout Page -->
+            <div id="checkout-page" class="content-page hidden">
+                <div class="container">
+                    <h2>Checkout</h2>
+                    <div class="checkout-content">
+                        <div class="checkout-form">
+                            <h3>Shipping Information</h3>
+                            <form id="checkout-form">
+                                <div class="form-group">
+                                    <label for="shipping-name" class="form-label">Full Name</label>
+                                    <input type="text" id="shipping-name" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="shipping-address" class="form-label">Address</label>
+                                    <textarea id="shipping-address" class="form-control" rows="3" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="shipping-phone" class="form-label">Phone Number</label>
+                                    <input type="tel" id="shipping-phone" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="delivery-instructions" class="form-label">Delivery Instructions (Optional)</label>
+                                    <textarea id="delivery-instructions" class="form-control" rows="2"></textarea>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="order-summary">
+                            <h3>Order Summary</h3>
+                            <div id="checkout-items"></div>
+                            <div class="summary-totals">
+                                <div class="summary-row">
+                                    <span>Subtotal:</span>
+                                    <span>$<span id="checkout-subtotal">0.00</span></span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Shipping:</span>
+                                    <span>$5.00</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <strong>Total: $<span id="checkout-total">0.00</span></strong>
+                                </div>
+                            </div>
+                            <button id="proceed-payment" class="btn btn--primary btn--full-width">Proceed to Payment</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Page -->
+            <div id="payment-page" class="content-page hidden">
+                <div class="container">
+                    <h2>Payment</h2>
+                    <div class="payment-content">
+                        <div class="payment-methods">
+                            <h3>Select Payment Method</h3>
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment-method" value="credit" checked>
+                                    <span>Credit Card</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment-method" value="paypal">
+                                    <span>PayPal</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment-method" value="cod">
+                                    <span>Cash on Delivery</span>
+                                </label>
+                            </div>
+                            
+                            <div id="credit-card-form" class="payment-form">
+                                <div class="form-group">
+                                    <label for="card-number" class="form-label">Card Number</label>
+                                    <input type="text" id="card-number" class="form-control" placeholder="1234 5678 9012 3456">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="card-expiry" class="form-label">Expiry</label>
+                                        <input type="text" id="card-expiry" class="form-control" placeholder="MM/YY">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="card-cvv" class="form-label">CVV</label>
+                                        <input type="text" id="card-cvv" class="form-control" placeholder="123">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-name" class="form-label">Cardholder Name</label>
+                                    <input type="text" id="card-name" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="order-summary">
+                            <h3>Final Order Summary</h3>
+                            <div class="summary-totals">
+                                <div class="summary-row total">
+                                    <strong>Total Amount: $<span id="final-total">0.00</span></strong>
+                                </div>
+                            </div>
+                            <button id="place-order" class="btn btn--primary btn--full-width">Place Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Product Page (Farmers only) -->
+            <div id="add-product-page" class="content-page hidden">
+                <div class="container">
+                    <h2>Add New Product</h2>
+                    <form id="add-product-form" class="product-form">
+                        <div class="form-group">
+                            <label for="product-name" class="form-label">Product Name</label>
+                            <input type="text" id="product-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-description" class="form-label">Description</label>
+                            <textarea id="product-description" class="form-control" rows="3" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="product-price" class="form-label">Price</label>
+                                <input type="number" id="product-price" class="form-control" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-unit" class="form-label">Unit</label>
+                                <select id="product-unit" class="form-control" required>
+                                    <option value="">Select unit</option>
+                                    <option value="per lb">per lb</option>
+                                    <option value="per bunch">per bunch</option>
+                                    <option value="per basket">per basket</option>
+                                    <option value="per bag">per bag</option>
+                                    <option value="each">each</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="product-category" class="form-label">Category</label>
+                                <select id="product-category" class="form-control" required>
+                                    <option value="">Select category</option>
+                                    <option value="Vegetables">Vegetables</option>
+                                    <option value="Fruits">Fruits</option>
+                                    <option value="Herbs">Herbs</option>
+                                    <option value="Grains & Cereals">Grains & Cereals</option>
+                                    <option value="Nuts & Seeds">Nuts & Seeds</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-quantity" class="form-label">Available Quantity</label>
+                                <input type="number" id="product-quantity" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="product-organic">
+                                <span>Organic Product</span>
+                            </label>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" id="cancel-add-product" class="btn btn--outline">Cancel</button>
+                            <button type="submit" class="btn btn--primary">Add Product</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profile-page" class="content-page hidden">
+                <div class="container">
+                    <h2>Profile</h2>
+                    <div class="profile-content">
+                        <div id="profile-info" class="profile-info"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3 id="success-title">Success!</h3>
+                <p id="success-message">Operation completed successfully.</p>
+                <button id="success-ok" class="btn btn--primary">OK</button>
+            </div>
+        </div>
+
+        <!-- Error Modal -->
+        <div id="error-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Error</h3>
+                <p id="error-message">Something went wrong.</p>
+                <button id="error-ok" class="btn btn--primary">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
